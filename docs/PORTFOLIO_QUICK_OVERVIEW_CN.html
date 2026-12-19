@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CK Yan（颜科成）｜全栈 FDE & 企业级 AI 自动化作品集</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --slate: #1e293b;
+    --muted: #64748b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --green-bg: #ecfdf5; --green-bd: #10b981; --green-tx: #065f46;
+    --amber-bg: #fffbeb; --amber-bd: #f59e0b; --amber-tx: #92400e;
+    --purple-bg: #f5f3ff; --purple-bd: #8b5cf6; --purple-tx: #5b21b6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+
+  /* 顶部固定导航与筛选栏 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+  }
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--slate);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .print-btn {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .print-btn:hover { background: var(--navy); }
+
+  /* 主体画布 */
+  .container {
+    max-width: 1040px;
+    margin: 22px auto 0;
+    padding: 0 18px;
+  }
+
+  /* 头部名片区 */
+  .hero {
+    background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 25px rgba(15, 41, 66, 0.14);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  .hero .tagline {
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+  .hero-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hero-quote {
+    font-size: 13.5px;
+    background: rgba(15, 23, 42, 0.35);
+    border-left: 3px solid #38bdf8;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    color: #e2e8f0;
+    margin-bottom: 16px;
+  }
+
+  /* 四格硬核指标卡 */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .kpi-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .kpi-lbl {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  /* 通用白卡 */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    padding-left: 10px;
+    border-left: 4px solid var(--blue);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .section-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* 场景速查表 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f8fafc;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* 项目网格 */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: #fcfdff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    break-inside: avoid;
+  }
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .project-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .badge-green { background: var(--green-bg); color: var(--green-tx); border: 1px solid var(--green-bd); }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #93c5fd; }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-tx); border: 1px solid var(--amber-bd); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple-tx); border: 1px solid var(--purple-bd); }
+
+  .project-pain {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .project-sol {
+    font-size: 12.5px;
+    color: var(--slate);
+    margin-bottom: 10px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 11px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* 方法论三栏 */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .method-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    break-inside: avoid;
+  }
+  .method-box h3 {
+    font-size: 13.5px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .method-box p {
+    font-size: 12px;
+    color: var(--slate);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  .hidden-module { display: none; }
+
+  @media (max-width: 768px) {
+    .kpi-grid, .project-grid, .method-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topbar { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .panel, .hero {
+      box-shadow: none;
+      margin-bottom: 12px;
+    }
+    .hidden-module { display: block !important; }
+    .project-card, .method-box, .hero { break-inside: avoid; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all">全部模块 (4)</button>
+      <button class="filter-btn" data-filter="fde">制造业 FDE 与服装</button>
+      <button class="filter-btn" data-filter="trade">AI 网关与外贸</button>
+      <button class="filter-btn" data-filter="knowledge">24/7 私有知识体</button>
+      <button class="filter-btn" data-filter="realtime">高并发风控底座</button>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ 打印 / 导出 A4 PDF</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- 名片区 -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>CK Yan（颜科成）｜全栈 FDE & 企业级 AI 自动化实战专家</h1>
+        <div class="tagline">15 年大厂工业工程（IE）品质管控 × 计算机专业与 Python 自动化 × 珠三角一线实战落地</div>
+      </div>
+      <div class="hero-badge">2026-12 最新实证版</div>
+    </div>
+    <div class="hero-quote">
+      “以工业工程（IE）重构业务流，用 0 预算敏捷代码打碎数字化高墙。不做空洞概念，只交付 24~48 小时可验证、物理旁路隔离、算得清 ROI 的生产级系统。”
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">15+ 年</div>
+        <div class="kpi-lbl">大厂 IE 品质与供应链实战</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">49,000+</div>
+        <div class="kpi-lbl">Redis 秒级实时解析并发量</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">8,000+</div>
+        <div class="kpi-lbl">本地离线向量分块 (~18ms)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0 预算</div>
+        <div class="kpi-lbl">多云免费网关 429 自动降级</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10秒速查表 -->
+  <section class="panel">
+    <div class="section-title">
+      <span>🧭 10 秒场景速查：我能解决什么具体问题？</span>
+      <span class="section-sub">按业务角色快速匹配</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">您的角色 / 场景</th>
+          <th style="width: 38%;">常见卡点与隐性损耗</th>
+          <th style="width: 38%;">我的直接交付方案</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🏭 制造 / 服装厂老板</strong></td>
+          <td>老 ERP 改不动且物料脏乱；报价算工时全靠老师傅；不知 AI 怎么算回本账</td>
+          <td>FDE 一页算账评估 + GSD 智能报价 + 纯 CPU 动作工时分析 + 局域网只读旁路</td>
+        </tr>
+        <tr>
+          <td><strong>🌐 外贸 / 跨境采购方</strong></td>
+          <td>1688 贸易商冒充源头厂抬价；海外买家开发慢；大模型批处理 Token 费用高</td>
+          <td>Free LLM Pool 零成本网关 + trade-radar 海外拓客 + 1688 打假比价 & AQL 验厂</td>
+        </tr>
+        <tr>
+          <td><strong>⚡ 团队 / 超级个体</strong></td>
+          <td>语音、拍照与笔记散落难检索；核心资料不敢上传第三方云端向量库</td>
+          <td>飞书 WebSocket × Obsidian 离线向量助理（本地 BGE 768 维跨时空回响）</td>
+        </tr>
+        <tr>
+          <td><strong>🛡️ 技术总监 / 架构师</strong></td>
+          <td>高并发写入易产生脏读与锁竞争；异常边界缺乏自动熔断与一致性校验</td>
+          <td>9 轨内存优先数据流 + 唯一权威状态接口 + 四态轮次风控状态机</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 模块一：制造业 FDE 与服装 -->
+  <section class="panel module-section" data-module="fde">
+    <div class="section-title">
+      <span>🏭 模块一：工业工程 (IE) 与制造业 FDE 轻量数字化</span>
+      <span class="section-sub">0 预算平替 · 物理旁路隔离 · 算清 ROI</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">制造业 FDE 落地自查与算账评估体系</div>
+            <span class="status-badge badge-green">实战方法论</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>老板听不懂大模型黑话，分不清真需求与伪需求，且担心上线后没人运维。</p>
+          <p class="project-sol"><strong>解法：</strong>九宫格体量分层（~30人 / ~200人 / 龙头）+ 必问 6 句 + 三笔落地算账（省人时 / 降损耗 / 词元承接）+ FDE（破冰）与 EDO（内部种子徒弟）双轮交接。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">FDE + EDO</span><span class="pill">3笔ROI算账</span><span class="pill">红绿灯准入</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">服装 GSD 工序工时与智能报价系统</div>
+            <span class="status-badge badge-blue">双语生产级</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>外贸成衣报价高度依赖资深 IE 老师傅手工拆解工序，极易算漏辅料与产线瓶颈。</p>
+          <p class="project-sol"><strong>解法：</strong>中英双语零依赖控制台，覆盖成衣标准工序拆解、SMV/SOT 工时核算、产线平衡测算与一键生成外贸报价单。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">gsd_garment_engine</span><span class="pill">SMV / SOT</span><span class="pill">EN / ZH</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">服装 AI 虚拟试穿与 Tech Pack 平台</div>
+            <span class="status-badge badge-blue">轻量全栈</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>打样周期长，领型/面料/配色反复微调导致打版沟通成本居高不下。</p>
+          <p class="project-sol"><strong>解法：</strong>SVG 多部件动态引线标注 + Canvas 试穿贴合渲染 + Python 轻量 REST 后端持久化，支持导出成衣试穿工单。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Python REST</span><span class="pill">HTML5 Canvas</span><span class="pill">SVG 矢量图层</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">0 预算动作工时分析 & BOM 清洗只读旁路</div>
+            <span class="status-badge badge-green">纯 CPU 离线</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>动捕设备昂贵、老 ERP 物料命名脏乱、厂内 IT 严禁写入主库或连外部云。</p>
+          <p class="project-sol"><strong>解法：</strong>MediaPipe 追踪双手 21 关节点自动切分工时节拍；Levenshtein + 别名表树毫秒级对齐脏物料；Docker + FastAPI 对旧库实行物理只读镜像。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">MediaPipe</span><span class="pill">Levenshtein</span><span class="pill">Docker + FastAPI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块二：AI 网关与外贸 -->
+  <section class="panel module-section" data-module="trade">
+    <div class="section-title">
+      <span>🌐 模块二：AI 基础设施、多模型网关与外贸全链路自动化</span>
+      <span class="section-sub">零 Token 焦虑 · 供应链穿透 · 英文交付</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">零成本多云大模型统一网关 (Free LLM Pool)</div>
+            <span class="status-badge badge-amber">7×24 常驻</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>大批量清洗外贸数据与单据时，单家 API 极易 429 限频且费用不可控。</p>
+          <p class="project-sol"><strong>解法：</strong>基于 uv + Python 3.12 + LiteLLM Proxy + LaunchAgent 常驻守护，统一 OpenAI 协议并实现 429 跨组自动降级与局域网共享。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">LiteLLM Proxy</span><span class="pill">Python 3.12 / uv</span><span class="pill">429 Auto-Fallback</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">外贸服装拓客与供应链寻源引擎 (trade-radar)</div>
+            <span class="status-badge badge-blue">全链路 CLI</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>海外独立站线索分散，1688 平台超七成系贸易商加价，欧美关税合规繁杂。</p>
+          <p class="project-sol"><strong>解法：</strong>自动提取海外品牌价格带/面料/邮箱，穿透 HS Code 关税与 GSM 克重，联动 GSD 生成 EXW/FOB/DDP 阶梯报价与 1688 打假比价矩阵。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Playwright</span><span class="pill">HS Code / GSM</span><span class="pill">Excel 矩阵</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">大湾区验厂、AQL 2.5 验货与 3PL 智能排单</div>
+            <span class="status-badge badge-green">标准交付样例</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>海外买家难以核实华南车间真实产能、大货品控与尾程 3PL 发货节点。</p>
+          <p class="project-sol"><strong>解法：</strong>结合 15 年大厂 IE 现场经验，交付双语脱敏验厂简报（HTML/PDF）、AQL 2.5 抽检报告及生产进度与 AI 3PL 排单调度矩阵。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">AQL 2.5</span><span class="pill">Factory Audit</span><span class="pill">AI 3PL Tracker</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">GeoLook 大模型 GEO 诊断与实体获客引擎</div>
+            <span class="status-badge badge-purple">AI 搜索增长</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>高客单实体投流成本高企，在主流大模型搜索中缺乏精准曝光与引用。</p>
+          <p class="project-sol"><strong>解法：</strong>纯本地构建企业客观事实卡与多场景问答母语料，靶向检测并优化 AI 搜索引擎的品牌推荐可见度。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">GEO Audit</span><span class="pill">Structured Corpus</span><span class="pill">Prompt Engineering</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块三：24/7 私有知识体 -->
+  <section class="panel module-section" data-module="knowledge">
+    <div class="section-title">
+      <span>⚡ 模块三：24/7 私有知识库智能体与个人/团队生产力</span>
+      <span class="section-sub">100% 本地 Markdown · Apple Silicon 离线加速</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">飞书 × Obsidian 24/7 个人智能助理</div>
+            <span class="status-badge badge-amber">7×24 常驻</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>碎片语音、拍照与复盘散落难关联，且个人核心知识库绝不上第三方向量云。</p>
+          <p class="project-sol"><strong>解法：</strong>飞书 WebSocket 长连接直写 Obsidian Markdown；内置离线 BGE-768 维向量引擎（~18ms 推理，8,000+ 分块），支持写穿向量化、「跨时空灵感回响」、OCR 识图与原生待办闭环。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Feishu WebSocket</span><span class="pill">BGE-Base-Zh (768d)</span><span class="pill">Obsidian</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">非结构化日志洞察看板 & 广播级语音流水线</div>
+            <span class="status-badge badge-blue">自动化工具</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>长周期 Markdown 日志难以量化趋势，培训与短视频配音外包成本高。</p>
+          <p class="project-sol"><strong>解法：</strong>统计学特征抽取 + 原生 HTML5/Chart.js 暗黑毛玻璃看板；基于 Edge-TTS + FFmpeg + Asyncio 批量切片合成多角色解说音频。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Chart.js</span><span class="pill">Edge-TTS</span><span class="pill">FFmpeg + Asyncio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块四：高并发底座 -->
+  <section class="panel module-section" data-module="realtime">
+    <div class="section-title">
+      <span>🛡️ 模块四：高可用实时数据流与金融级风控状态机（底盘实证）</span>
+      <span class="section-sub">9 轨并发 · 零脏读容忍 · 熔断自愈</span>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">9 轨内存优先实时数据中枢</div>
+            <span class="status-badge badge-green">生产级验证</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>高频多源读写并发易产生数据漂移与锁竞争，历史摘要与实盘状态易脱节。</p>
+          <p class="project-sol"><strong>解法：</strong>确立 API 直取 > Redis 直取 > SQL 直取铁律，Redis 内存池秒级解析 49,000+ 实时标的，由顶层唯一权威状态接口统一校验输出。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Redis</span><span class="pill">PyMySQL</span><span class="pill">RESTful API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-head">
+            <div class="project-title">全球多源情报雷达与四态风控状态机</div>
+            <span class="status-badge badge-purple">防爆状态机</span>
+          </div>
+          <p class="project-pain"><strong>痛点：</strong>突发舆情响应滞后、重复并发触发越权操作或断线后状态悬空。</p>
+          <p class="project-sol"><strong>解法：</strong>聚合多源情报穿透突发风险，严守四态轮次流转、互斥锁防重复触发、超时保本闭环与异常自动健康巡检。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">4-State Machine</span><span class="pill">Mutex Lock</span><span class="pill">Circuit Breaker</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工程方法论 -->
+  <section class="panel">
+    <div class="section-title">
+      <span>🧠 AI 工程方法论与交付铁律</span>
+      <span class="section-sub">确保系统可落地、可维护、不烂尾</span>
+    </div>
+    <div class="method-grid">
+      <div class="method-box">
+        <h3>1. 契约化 Prompt 工程</h3>
+        <p>把 Prompt 当作“非确定性 AI 的编译期规约”，通过本地持久化规则文件锁死数据铁律与边界红线，杜绝长会话幻觉与脏代码。</p>
+      </div>
+      <div class="method-box">
+        <h3>2. 六步闭环 & 零容忍一次性</h3>
+        <p>坚持「概念 → 原型 → 评估 → 编码 → 部署 → 监控」，绝不停在伪代码；任何重复动作一律固化为自动化脚本或标准工作流。</p>
+      </div>
+      <div class="method-box">
+        <h3>3. 有机生长 + FDE/EDO 交接</h3>
+        <p>24~48 小时最小 PoC 切入现场吞吐脏数据，在实战中伴随演进；由 FDE 完成破冰落地，再交棒给企业内部 EDO 持续运转。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    合规声明：本页面展示的系统架构与工程案例均已做商业隐私脱敏处理，不含任何真实客户名称、内部网络拓扑或生产凭据。
+  </footer>
+</div>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.module-section');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-filter');
+
+        sections.forEach(function (sec) {
+          if (target === 'all' || sec.getAttribute('data-module') === target) {
+            sec.classList.remove('hidden-module');
+          } else {
+            sec.classList.add('hidden-module');
+          }
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

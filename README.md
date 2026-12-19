@@ -22,6 +22,8 @@
 | ⚡ **Solo Operators & Elite Teams** | Fragmented tribal knowledge, repetitive human-in-the-loop tasks, poor executive visualization | [👉 III. Agentic Copilots & Extreme Productivity](#-iii-agentic-copilots--extreme-productivity) |
 | 🛡️ **Fintech, CTOs & Quant Teams** | Demands for sub-millisecond latency, zero-tolerance for concurrency dirty reads & slip | [👉 IV. Mission-Critical Realtime Streaming & State Machines](#-iv-mission-critical-realtime-streaming--state-machines) |
 
+> 📌 **Quick Packs (2026-12)**: [🇨🇳 中文快速总览 (Markdown)](docs/PORTFOLIO_QUICK_OVERVIEW_CN.md) · [🇨🇳 中文可视化单页 (HTML)](docs/PORTFOLIO_QUICK_OVERVIEW_CN.html) · [🌍 Upwork 600-Char Portfolio Kit](docs/UPWORK_PORTFOLIO_600CHAR_KIT.md)
+
 ---
 
 ## 🏭 I. Industrial Engineering & Shop-Floor Edge AI
@@ -81,6 +83,11 @@
     python demos/01_industrial_engineering/disk_sqlite_analyzer/demo_run.py
     ```
 
+### 7. Manufacturing FDE Self-Check, 3-Pillar ROI Math & FDE/EDO Handoff `[Interactive Sheet]`
+*   **Architecture Specification**: [Manufacturing FDE ROI & EDO Handoff](01_industrial_engineering/28_manufacturing_fde_roi_audit_edo_handoff.md)
+*   **Interactive UI**: [`demos/01_industrial_engineering/fde_roi_assessment/index.html`](demos/01_industrial_engineering/fde_roi_assessment/index.html)
+*   **Engineering Impact**: 10-minute shop-floor readiness framework with 3-tier factory sizing, 6 field screening questions, 3-pillar ROI math (labor-hour savings, scrap reduction, smooth token adoption), and FDE-to-EDO handoff boundaries.
+
 ---
 
 ## 🌐 II. Non-Invasive Business RPA & Growth Pipelines
@@ -131,6 +138,15 @@
 *   **Architecture Specification**: [Enterprise Split-Tunneling Gateway](02_business_rpa/27_enterprise_split_tunneling_gateway_anti_deadlock_watchdog.md)
 *   **Engineering Impact**: Resolves hardware crypto offload crashes (`kmod-cryptodev` on ARM64 MT7981B), `ipset` pre-load blackholes, source-IP DNS mismatches, and QUIC/UDP-443 head-of-line blocking for high-throughput cross-border R&D networks.
 
+### 7. Zero-Cost Multi-Cloud LLM Proxy Gateway (429 Auto-Fallback) & Cross-Border Trade Engine `[Runnable Demo]`
+*   **Architecture Specification**: [Zero-Cost Multi-Cloud LLM Gateway & Trade Intelligence](02_business_rpa/29_zero_cost_multi_llm_proxy_gateway_trade_radar.md)
+*   **Source Code**: `demos/02_business_rpa/free_llm_pool_router/demo_run.py`
+*   **Engineering Impact**: Pools multiple free cloud LLMs behind one local OpenAI-compatible proxy with automatic `429` cross-group fallback, powering overseas Shopify brand intelligence, US/EU HS Code duty checks, and BOM+GSD tiered quoting (EXW/FOB/DDP).
+*   **Run Command**:
+    ```bash
+    python3 demos/02_business_rpa/free_llm_pool_router/demo_run.py
+    ```
+
 ---
 
 ## ⚡ III. Agentic Copilots & Extreme Productivity
@@ -151,9 +167,9 @@
     python demos/03_agentic_tools/tts_pipeline/demo_run.py
     ```
 
-### 3. Feishu × SiYuan 24/7 Autonomous Bi-directional Knowledge Synapse
-*   **Architecture Specification**: [Feishu SiYuan Copilot Architecture](03_agentic_workflows/16_feishu_siyuan_knowledge_synapse_somatic_radar.md)
-*   **Engineering Impact**: Long-lived WebSocket daemon capturing fleeting mobile inspirations, parsing markdown blocks, writing directly to offline-first SiYuan kernels, and maintaining a somatic bio-feedback intuition log.
+### 3. Feishu × Obsidian 24/7 Local Offline Vector Knowledge Copilot (BGE-768d)
+*   **Architecture Specification**: [Feishu × Obsidian Offline Vector Copilot](03_agentic_workflows/30_feishu_obsidian_offline_vector_copilot.md) *(supersedes legacy archive [`16_feishu_siyuan_knowledge_synapse_somatic_radar.md`](03_agentic_workflows/16_feishu_siyuan_knowledge_synapse_somatic_radar.md))*
+*   **Engineering Impact**: Long-lived official Feishu WebSocket daemon writing directly to local Obsidian Markdown files, powered by Apple Silicon offline `BAAI/bge-base-zh-v1.5` (768d, ~18ms inference, 8,000+ chunks) for cross-time idea echoes, book OCR, and native Task v2 reminders.
 
 ### 4. Multi-Channel Agentic Session Distillation & Incremental Memory Ledger `[Runnable Demo]`
 *   **Architecture Specification**: [Multi-Channel Agentic Memory Distillation](03_agentic_workflows/24_multi_channel_agentic_memory_distillation_ledger.md)

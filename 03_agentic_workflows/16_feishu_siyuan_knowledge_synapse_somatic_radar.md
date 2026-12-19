@@ -1,5 +1,8 @@
 # Feishu × SiYuan Personal Inspiration Echo Hub and Autonomic Nervous System Somatic Rhythm Sensing System (Redacted Version)
 
+> [!NOTE]
+> **Architecture Evolution (2026-12)**: The SiYuan Note storage layer has been retired and migrated to standard **Obsidian Markdown + Apple Silicon BGE-768d offline vector search**. See the updated architecture in [`30_feishu_obsidian_offline_vector_copilot.md`](30_feishu_obsidian_offline_vector_copilot.md).
+
 > **Author/Architect**: AI Full-Stack / Personal Knowledge Engineering Team  
 > **Version**: v3.2 (Production Ready)  
 > **Applicable Scenarios**: Personal Second Brain, 24/7 mobile rapid-fire inspiration capture, automated bi-directional linked knowledge base workflows, decision psychology and somatic rhythm state-aware intervention

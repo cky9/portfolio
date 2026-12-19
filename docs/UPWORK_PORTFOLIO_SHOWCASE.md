@@ -1,6 +1,8 @@
 # 🎯 Upwork Portfolio Ready-to-Publish Case Studies (Copy-Paste Kit)
 
 > Use these 6 high-converting Portfolio Project entries in your Upwork Profile (**Profile ➔ Portfolio ➔ + Add Project**). Each card is engineered around **Client Pain ➔ Deterministic Architecture ➔ Measurable ROI** with direct links to your GitHub runnable code.
+>
+> 💡 **2026-12 Update**: For mobile-ready Upwork Portfolio cards strictly capped at **Title <= 70 chars** and **Description <= 600 chars**, see [`UPWORK_PORTFOLIO_600CHAR_KIT.md`](UPWORK_PORTFOLIO_600CHAR_KIT.md).
 
 ---
 
@@ -46,7 +48,7 @@
 - **Project Description (Copy-Paste)**:
   > **The Challenge**: Engineering teams lose critical debugging insights across fragmented AI coding assistants (IDE JSONL transcripts, CLI SQLite databases, and mobile chat bots), while raw chat synchronization floods knowledge bases with low-signal noise and risks leaking sensitive IPs or credentials.
   >
-  > **The Solution**: Designed an autonomous nightly distillation pipeline (`v2.0`) combined with a 24/7 Feishu/Lark × SiYuan local vector hub:
+  > **The Solution**: Designed an autonomous nightly distillation pipeline (`v2.0`) combined with a 24/7 Feishu/Lark × Obsidian local vector hub (`BGE-768d`, offline Apple Silicon):
   > 1. **Incremental State Ledger**: Tracks `mtime` and vector chunk counts across IDE, CLI, and IM databases so every conversation is distilled exactly once.
   > 2. **Pre-Flight Regex PII Sanitizer**: Scrubs internal RFC1918 IPs, account identifiers, and financial figures locally before any LLM inference call.
   > 3. **Deterministic Anti-Hallucination Guardrails**: Forces physical file timestamps onto generated runbook cards and applies keyword-based semantic routing across engineering, operations, and domain tracks.

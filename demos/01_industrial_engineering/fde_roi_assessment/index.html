@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>东莞制造业 FDE 落地自查与算账评估（1页极简版）</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --blue: #1d4ed8;
+    --slate: #334155;
+    --muted: #64748b;
+    --bg: #f8fafc;
+    --border: #cbd5e1;
+    --green-bg: #ecfdf5; --green-bd: #10b981; --green-tx: #065f46;
+    --amber-bg: #fffbeb; --amber-bd: #f59e0b; --amber-tx: #92400e;
+    --red-bg: #fff1f2;   --red-bd: #f43f5e;   --red-tx: #9f1239;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #e2e8f0;
+    color: var(--slate);
+    line-height: 1.45;
+    padding: 20px;
+  }
+  .page {
+    max-width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 13mm 14mm;
+    box-shadow: 0 10px 30px rgba(15, 41, 66, 0.12);
+    border-radius: 4px;
+    position: relative;
+  }
+  .print-btn {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.25);
+    z-index: 99;
+  }
+  .print-btn:hover { background: var(--blue); }
+
+  header {
+    border-bottom: 2.5px solid var(--navy);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  header h1 {
+    font-size: 19px;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+  header .sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  header .badge {
+    font-size: 11px;
+    background: var(--navy);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: 13.5px;
+    color: var(--navy);
+    margin: 10px 0 6px;
+    padding-left: 8px;
+    border-left: 3.5px solid var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h2 span { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 6px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 5.5px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    margin-bottom: 6px;
+  }
+  .q-item {
+    background: var(--bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 11.2px;
+  }
+  .q-item b { color: var(--navy); }
+  .q-item small { color: var(--muted); display: block; margin-top: 1px; font-size: 10.5px; }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .roi-card {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blue);
+    border-radius: 4px;
+    padding: 7px 9px;
+    font-size: 11.2px;
+  }
+  .roi-card b { color: var(--navy); font-size: 12px; display: block; margin-bottom: 2px; }
+
+  .traffic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .t-card {
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 11px;
+    border: 1px solid;
+  }
+  .t-green { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+  .t-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+  .t-red   { background: var(--red-bg);   border-color: var(--red-bd);   color: var(--red-tx); }
+  .t-card b { display: block; font-size: 11.8px; margin-bottom: 2px; }
+
+  .boundary {
+    background: #f1f5f9;
+    border-left: 3.5px solid var(--navy);
+    padding: 6px 10px;
+    font-size: 11.2px;
+    border-radius: 0 4px 4px 0;
+  }
+  .boundary b { color: var(--navy); }
+
+  footer {
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; padding: 0; min-height: auto; max-width: none; }
+    .print-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print()">🖨️ 打印 / 存为 1 页 PDF</button>
+<div class="page">
+  <header>
+    <div>
+      <h1>东莞制造业 FDE 落地自查与算账评估（1 页极简版）</h1>
+      <div class="sub">给业务团队与制造企业主的 10 分钟现场诊断抓手 —— 不讲大模型黑话，先算账再落地</div>
+    </div>
+    <div class="badge">实战评估卡 · V1.0</div>
+  </header>
+
+  <h2>1. 一分钟分层：先看厂子体量，再决定怎么打 <span>（FDE 九宫格速查）</span></h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:23%">企业类型</th>
+        <th style="width:27%">老板核心诉求</th>
+        <th style="width:50%">最稳切入打法（切忌一上来推大而全平台）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>⚡ 小微厂（~30人）</b><br>降本增效型</td>
+        <td>立刻省钱、少招人、1–2 周看到效果</td>
+        <td><b>轻量脚本 / RPA + 企微飞书提醒</b>：先解 BOM 核对、报价、对账、抄表，几乎零 Token 焦虑。</td>
+      </tr>
+      <tr>
+        <td><b>🚀 成长厂（~200人）</b><br>进步提效型</td>
+        <td>打破部门数据孤岛、沉淀老员工经验</td>
+        <td><b>知识库（RAG）+ 1–3 条核心 Agent 工作流</b>：打通跟单/ERP/质检，自然形成稳定词元消耗。</td>
+      </tr>
+      <tr>
+        <td><b>🏢 链主 / 国企</b><br>战略示范型</td>
+        <td>数据资产沉淀、安全合规、行业标杆</td>
+        <td><b>高质量数据集 + 垂类智能体 + 词元枢纽对接</b>：打造可审计、可复制的示范场景。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. 业务员见老板必问 6 句话 <span>（10 分钟辨别真假需求）</span></h2>
+  <div class="q-grid">
+    <div class="q-item"><b>① 拍板人是谁？</b> 老板本人愿不愿意亲自盯前 30 天？<small>只派行政/IT 应付、老板不碰的一律慎接。</small></div>
+    <div class="q-item"><b>② 最烦的手工活在哪？</b> 报价算料、BOM 核对、催料、对账、电费还是质检？<small>锁定一个最痛、每天都在重复的局部环节。</small></div>
+    <div class="q-item"><b>③ 原始数据在哪躺着？</b> 是散在桌面 Excel/微信群，还是有可导出的老 ERP？<small>无须推翻老系统，优先用“无感旁路”读取。</small></div>
+    <div class="q-item"><b>④ 厂里有没有“种子徒弟（EDO）”？</b> 能否抽 1 名懂业务的骨干跟学接棒？<small>没人接手后期维护，上线再好也会荒废。</small></div>
+    <div class="q-item"><b>⑤ 能接受的试错边界？</b> 愿不愿意先做 2–4 周单一痛点速赢试点？<small>先用真实数据证明有效，再谈二期扩展。</small></div>
+    <div class="q-item"><b>⑥ 老系统卡在哪？</b> 是原厂商改接口天价，还是内部怕改乱流程？<small>越改不动的老厂，越需要轻量化 FDE 旁路。</small></div>
+  </div>
+
+  <h2>3. 三笔落地算账法 <span>（用老板听得懂的 ROI 语言沟通）</span></h2>
+  <div class="roi-grid">
+    <div class="roi-card"><b>① 省人时账</b>2 名文员每天各花 3 小时手工核表 → 压缩至 15 分钟复核，直接按月度人工成本折算回本周期。</div>
+    <div class="roi-card"><b>② 降错漏 & 能耗账</b>少漏 1 张急单、少报 1 次亏本价、抓出产线非生产时段空载电费，往往 1 个月即覆盖试点投入。</div>
+    <div class="roi-card"><b>③ 平滑词元承接账</b>先用轻量清洗+知识库跑通省钱价值，跨部门检索与智能报价跑顺后，自然平滑接入词元平台。</div>
+  </div>
+
+  <h2>4. 红绿灯准入判定 & FDE / EDO 两步边界</h2>
+  <div class="traffic">
+    <div class="t-card t-green"><b>🟢 绿灯（优先推进）</b>老板亲自抓 + 痛点明确 + 肯配合导数据 + 有骨干徒弟 → <b>立刻约 FDE 上门深潜，锁 30 天速赢试点。</b></div>
+    <div class="t-card t-amber"><b>🟡 黄灯（先轻后重）</b>老板有意向但极传统、单据全散在微信/纸质 → <b>先做单据/桌面清洗建知识库，暂不上重模型。</b></div>
+    <div class="t-card t-red"><b>🔴 红灯（礼貌劝退）</b>老板不管、只想套补贴拿证或幻想“AI 全自动管厂” → <b>坚决不耗精力，避免交付烂尾。</b></div>
+  </div>
+
+  <div class="boundary">
+    <b>一句话分清交付边界：</b>
+    <b>FDE（前线部署工程师）＝ 解决“怎么破冰落地”</b>（进厂摸清业务与人情暗坑，用最低成本把 AI 工具与痛点接通跑起来）；
+    <b>EDO（企业数字化运营官）＝ 解决“怎么持续运转”</b>（在厂内带出种子徒弟接棒，让知识库与工作流长期迭代生效）。
+  </div>
+
+  <footer>
+    <span>适配场景：东莞制造企业现场初访 · 业务团队内训 · 行业协会生态对接</span>
+    <span>方法论底座：制造业 IE × 无感旁路 FDE × ROI 速赢试点</span>
+  </footer>
+</div>
+</body>
+</html>
